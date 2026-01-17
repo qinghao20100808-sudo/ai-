@@ -1,0 +1,5 @@
+{
+  "name": "File2Voice",
+  "description": "一个简洁的文档转语音应用，支持 PDF 和 DOCX 格式。",
+  "requestFramePermissions": []
+}
