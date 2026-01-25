@@ -78,8 +78,14 @@ async def speak_endpoint(request: SpeakRequest):
 
 @app.get("/files/{filename}")
 async def get_file(filename: str):
-    file_path = os.path.join(DATA_DIR, filename)
-    if os.path.exists(file_path):
+    # Security check to prevent directory traversal
+    base_path = os.path.abspath(DATA_DIR)
+    file_path = os.path.abspath(os.path.join(DATA_DIR, filename))
+
+    if os.path.commonpath([base_path, file_path]) != base_path:
+        raise HTTPException(status_code=403, detail="Access denied")
+
+    if os.path.exists(file_path) and os.path.isfile(file_path):
         return FileResponse(file_path)
     else:
         raise HTTPException(status_code=404, detail="File not found")
